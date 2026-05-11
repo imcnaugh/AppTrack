@@ -7,6 +7,7 @@ import registerEventFlowIpcActions from './ipc-actions/event-flow-ipc-actions.js
 import registerSankeyNodeIpcActions from './ipc-actions/sankey-node-ipc-actions.js'
 import { registerUpdateIpcActions, registerUpdateIpcActionsForWindow } from './ipc-actions/update-ipc-actions.js'
 import { getSettings, initializeSettings } from './service/setting-service.js'
+import { startMcpServer, stopMcpServer } from './mpc_server.js'
 import { setDatabaseConnection } from './database-client.js'
 import { requestOpenUrl } from '../shared/misclanious-ipc-channels.js'
 import { responseSettings } from '../shared/settings-ipc-channels.js'
@@ -71,11 +72,13 @@ app.whenReady()
             shell.openExternal(url)
         })
 
+        startMcpServer()
         createWindow()
     })
     .then(initializeAutoUpdate)
 
 app.on('window-all-closed', () => {
+    stopMcpServer()
     if (process.platform !== 'darwin') {
         app.quit()
     }
