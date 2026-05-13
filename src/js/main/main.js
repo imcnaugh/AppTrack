@@ -5,7 +5,10 @@ import registerCompanyIpcActions from './ipc-actions/company-ipc-actions.js'
 import registerApplicationIpcActions from './ipc-actions/application-ipc-actions.js'
 import registerEventFlowIpcActions from './ipc-actions/event-flow-ipc-actions.js'
 import registerSankeyNodeIpcActions from './ipc-actions/sankey-node-ipc-actions.js'
-import { registerUpdateIpcActions, registerUpdateIpcActionsForWindow } from './ipc-actions/update-ipc-actions.js'
+import {
+    registerUpdateIpcActions,
+    registerUpdateIpcActionsForWindow,
+} from './ipc-actions/update-ipc-actions.js'
 import { getSettings, initializeSettings } from './service/setting-service.js'
 import { startMcpServer, stopMcpServer } from './mpc_server.js'
 import { setDatabaseConnection } from './database-client.js'
@@ -72,9 +75,9 @@ app.whenReady()
             shell.openExternal(url)
         })
 
-        startMcpServer()
         createWindow()
     })
+    .then(startMcpServer)
     .then(initializeAutoUpdate)
 
 app.on('window-all-closed', () => {

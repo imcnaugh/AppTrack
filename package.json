@@ -52,9 +52,11 @@
         "webpack-node-externals": "^3.0.0"
     },
     "dependencies": {
+        "@cfworker/json-schema": "^4.1.1",
         "@emotion/react": "^11.11.1",
         "@emotion/styled": "^11.11.0",
         "@fontsource/roboto": "^5.0.8",
+        "@modelcontextprotocol/node": "^2.0.0-alpha.2",
         "@modelcontextprotocol/server": "^2.0.0-alpha.2",
         "@mui/icons-material": "^5.14.19",
         "@mui/lab": "^5.0.0-alpha.154",

@@ -1,47 +1,56 @@
-import http from 'node:http'
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
-import { SSEServerTransport } from '@modelcontextprotocol/sdk/server/sse.js'
-import { dialog } from 'electron'
+import { createServer } from 'http'
+import { randomUUID } from 'crypto'
+import { NodeStreamableHTTPServerTransport } from '@modelcontextprotocol/node'
+import { McpServer } from '@modelcontextprotocol/server'
+import { z } from 'zod'
 
 const MCP_PORT = 3050
 
 let mcpServer = null
 let httpServer = null
 
-export function startMcpServer() {
+export async function startMcpServer() {
     if (httpServer) return
 
-    mcpServer = new McpServer({ name: 'AppTrack-Mcp', version: '1.0.0' })
-
-    httpServer = http.createServer(async (req, res) => {
-        if (req.url !== '/sse') {
-            res.writeHead(404)
-            res.end()
-            return
-        }
-
-        const { response } = await dialog.showMessageBox({
-            type: 'question',
-            buttons: ['Allow', 'Deny'],
-            message: 'An agent is requesting access to AppTrack',
-        })
-
-        if (response !== 0) {
-            res.writeHead(403)
-            res.end()
-            return
-        }
-
-        const transport = new SSEServerTransport('/sse', res)
-        await mcpServer.connect(transport)
+    const server = new McpServer({
+        name: 'test-mpc-server',
+        version: '1.0.0',
     })
 
-    httpServer.listen(MCP_PORT, 'localhost')
+    const transport = new NodeStreamableHTTPServerTransport({
+        sessionIdGenerator: () => randomUUID(),
+    })
+
+    server.registerTool(
+        'hello-world',
+        {
+            description: 'says hello',
+            inputSchema: {
+                name: z.string().describe('Name of the person to say hello to'),
+            },
+        },
+        async ({ name }) => {
+            return {
+                type: 'text',
+                text: `Hello, ${name}!`,
+            }
+        }
+    )
+
+    mcpServer = server
+    await mcpServer.connect(transport)
+
+    httpServer = createServer((req, res) => {
+        transport.handleRequest(req, res)
+    })
+
+    httpServer.listen(MCP_PORT, () => {
+        console.log(`MCP server listening on http://localhost:${MCP_PORT}/mcp`)
+    })
 }
 
 export function stopMcpServer() {
-    if (!httpServer) return
-    httpServer.close()
+    httpServer?.close()
     httpServer = null
     mcpServer = null
 }
