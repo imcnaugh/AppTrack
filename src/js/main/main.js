@@ -10,7 +10,6 @@ import {
     registerUpdateIpcActionsForWindow,
 } from './ipc-actions/update-ipc-actions.js'
 import { getSettings, initializeSettings } from './service/setting-service.js'
-import { startMcpServer, stopMcpServer } from './mpc_server.js'
 import { setDatabaseConnection } from './database-client.js'
 import { requestOpenUrl } from '../shared/misclanious-ipc-channels.js'
 import { responseSettings } from '../shared/settings-ipc-channels.js'
@@ -77,11 +76,9 @@ app.whenReady()
 
         createWindow()
     })
-    .then(startMcpServer)
     .then(initializeAutoUpdate)
 
 app.on('window-all-closed', () => {
-    stopMcpServer()
     if (process.platform !== 'darwin') {
         app.quit()
     }

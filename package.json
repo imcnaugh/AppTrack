@@ -57,6 +57,7 @@
         "@emotion/styled": "^11.11.0",
         "@fontsource/roboto": "^5.0.8",
         "@modelcontextprotocol/node": "^2.0.0-alpha.2",
+        "@modelcontextprotocol/sdk": "^1.29.0",
         "@modelcontextprotocol/server": "^2.0.0-alpha.2",
         "@mui/icons-material": "^5.14.19",
         "@mui/lab": "^5.0.0-alpha.154",
@@ -72,6 +73,7 @@
         "sqlite": "^5.1.1",
         "sqlite3": "^6.0.1",
         "update-electron-app": "^3.0.0",
-        "winston": "^3.11.0"
+        "winston": "^3.11.0",
+        "zod": "^3.25.76"
     }
 }
